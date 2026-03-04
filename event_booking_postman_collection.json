@@ -1,0 +1,81 @@
+{
+  "info": {
+    "name": "Event Booking API",
+    "_postman_id": "event-booking-api",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Register",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "api-key",
+            "value": "YOUR_API_KEY"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Rahul Patel\",\n  \"email\": \"rahul@gmail.com\",\n  \"password\": \"123456\",\n  \"role\": \"user\"\n}"
+        },
+        "url": "http://localhost:3000/register"
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "api-key",
+            "value": "YOUR_API_KEY"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"rahul@gmail.com\",\n  \"password\": \"123456\"\n}"
+        },
+        "url": "http://localhost:3000/login"
+      }
+    },
+    {
+      "name": "Create Event",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "api-key",
+            "value": "YOUR_API_KEY"
+          },
+          {
+            "key": "token",
+            "value": "USER_TOKEN"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"NodeJS Workshop\",\n  \"date\": \"2026-04-10\",\n  \"capacity\": 100\n}"
+        },
+        "url": "http://localhost:3000/events"
+      }
+    },
+    {
+      "name": "Get Events",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "api-key",
+            "value": "YOUR_API_KEY"
+          },
+          {
+            "key": "token",
+            "value": "USER_TOKEN"
+          }
+        ],
+        "url": "http://localhost:3000/events?page=1&limit=10"
+      }
+    }
+  ]
+}
